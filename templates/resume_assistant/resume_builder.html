@@ -1,0 +1,245 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">Resume Builder</h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <!-- Resume Form -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Create Your Professional Resume</h5>
+            </div>
+            <div class="card-body">
+                <form method="post" class="needs-validation" novalidate>
+                    {% csrf_token %}
+                    
+                    <!-- Personal Information -->
+                    <div class="resume-section">
+                        <h4 class="mb-3">
+                            <i class="fas fa-user text-primary me-2"></i>
+                            Personal Information
+                        </h4>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="firstName" class="form-label">First Name *</label>
+                                <input type="text" class="form-control" id="firstName" name="firstName" required>
+                                <div class="invalid-feedback">
+                                    Please provide your first name.
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="lastName" class="form-label">Last Name *</label>
+                                <input type="text" class="form-control" id="lastName" name="lastName" required>
+                                <div class="invalid-feedback">
+                                    Please provide your last name.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">Email *</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                                <div class="invalid-feedback">
+                                    Please provide a valid email address.
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" name="phone">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="address" class="form-label">Address</label>
+                            <textarea class="form-control" id="address" name="address" rows="2"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="summary" class="form-label">Professional Summary *</label>
+                            <textarea class="form-control" id="summary" name="summary" rows="4" required 
+                                      placeholder="Write a brief professional summary highlighting your key skills and career objectives..."></textarea>
+                            <div class="invalid-feedback">
+                                Please provide a professional summary.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Work Experience -->
+                    <div class="resume-section">
+                        <h4 class="mb-3">
+                            <i class="fas fa-briefcase text-primary me-2"></i>
+                            Work Experience
+                        </h4>
+                        <div class="dynamic-fields">
+                            <div class="dynamic-field">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="jobTitle" class="form-label">Job Title</label>
+                                        <input type="text" class="form-control" id="jobTitle" name="jobTitle[]">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="company" class="form-label">Company</label>
+                                        <input type="text" class="form-control" id="company" name="company[]">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="startDate" class="form-label">Start Date</label>
+                                        <input type="date" class="form-control" id="startDate" name="startDate[]">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="endDate" class="form-label">End Date</label>
+                                        <input type="date" class="form-control" id="endDate" name="endDate[]">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="jobDescription" class="form-label">Job Description</label>
+                                    <textarea class="form-control" id="jobDescription" name="jobDescription[]" rows="3"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-outline-primary add-field">
+                            <i class="fas fa-plus me-2"></i>Add Another Experience
+                        </button>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="resume-section">
+                        <h4 class="mb-3">
+                            <i class="fas fa-graduation-cap text-primary me-2"></i>
+                            Education
+                        </h4>
+                        <div class="dynamic-fields">
+                            <div class="dynamic-field">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="degree" class="form-label">Degree</label>
+                                        <input type="text" class="form-control" id="degree" name="degree[]">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="institution" class="form-label">Institution</label>
+                                        <input type="text" class="form-control" id="institution" name="institution[]">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="gradYear" class="form-label">Graduation Year</label>
+                                        <input type="number" class="form-control" id="gradYear" name="gradYear[]" min="1950" max="2030">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="gpa" class="form-label">GPA (Optional)</label>
+                                        <input type="number" class="form-control" id="gpa" name="gpa[]" step="0.01" min="0" max="4">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-outline-primary add-field">
+                            <i class="fas fa-plus me-2"></i>Add Another Education
+                        </button>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="resume-section">
+                        <h4 class="mb-3">
+                            <i class="fas fa-tools text-primary me-2"></i>
+                            Skills
+                        </h4>
+                        <div class="mb-3">
+                            <label for="skills" class="form-label">Skills (comma-separated)</label>
+                            <textarea class="form-control" id="skills" name="skills" rows="3" 
+                                      placeholder="e.g., Python, JavaScript, React, Project Management, Leadership"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Resume Upload -->
+                    <div class="resume-section">
+                        <h4 class="mb-3">
+                            <i class="fas fa-upload text-primary me-2"></i>
+                            Upload Existing Resume (Optional)
+                        </h4>
+                        <div class="mb-3">
+                            <label for="resumeFile" class="form-label">Upload PDF or DOCX</label>
+                            <input type="file" class="form-control file-upload" id="resumeFile" name="resumeFile" 
+                                   accept=".pdf,.docx">
+                            <div class="form-text">We'll extract information from your existing resume to help you get started.</div>
+                        </div>
+                        <div class="file-preview"></div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <button type="button" class="btn btn-secondary" onclick="history.back()">
+                            <i class="fas fa-arrow-left me-2"></i>Back
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-loading">
+                            <i class="fas fa-save me-2"></i>Save Resume
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resume Preview -->
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Resume Preview</h5>
+            </div>
+            <div class="card-body">
+                <div class="resume-preview">
+                    <i class="fas fa-file-alt text-muted" style="font-size: 3rem;"></i>
+                    <p class="text-muted mt-3">Your resume preview will appear here as you fill out the form.</p>
+                </div>
+                <div class="mt-3">
+                    <button type="button" class="btn btn-outline-primary btn-sm w-100 mb-2">
+                        <i class="fas fa-eye me-2"></i>Preview
+                    </button>
+                    <button type="button" class="btn btn-outline-success btn-sm w-100 mb-2">
+                        <i class="fas fa-download me-2"></i>Download PDF
+                    </button>
+                    <button type="button" class="btn btn-outline-info btn-sm w-100">
+                        <i class="fas fa-share me-2"></i>Share
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips -->
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6 class="mb-0">Resume Tips</h6>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Keep it concise (1-2 pages)
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Use action verbs
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Quantify achievements
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Tailor to job description
+                    </li>
+                    <li>
+                        <i class="fas fa-check text-success me-2"></i>
+                        Proofread carefully
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

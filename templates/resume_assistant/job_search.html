@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">Job Search</h1>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Search Filters -->
+    <div class="col-lg-3">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Search Filters</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label for="searchQuery" class="form-label">Keywords</label>
+                    <input type="text" class="form-control search-input" id="searchQuery" 
+                           data-results="#jobResults" placeholder="Job title, skills, company...">
+                </div>
+                <div class="mb-3">
+                    <label for="location" class="form-label">Location</label>
+                    <input type="text" class="form-control" id="location" placeholder="City, State, or Remote">
+                </div>
+                <div class="mb-3">
+                    <label for="jobType" class="form-label">Job Type</label>
+                    <select class="form-select" id="jobType">
+                        <option value="">All Types</option>
+                        <option value="full-time">Full Time</option>
+                        <option value="part-time">Part Time</option>
+                        <option value="contract">Contract</option>
+                        <option value="internship">Internship</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="experience" class="form-label">Experience Level</label>
+                    <select class="form-select" id="experience">
+                        <option value="">All Levels</option>
+                        <option value="entry">Entry Level</option>
+                        <option value="mid">Mid Level</option>
+                        <option value="senior">Senior Level</option>
+                        <option value="executive">Executive</option>
+                    </select>
+                </div>
+                <button type="button" class="btn btn-primary w-100">
+                    <i class="fas fa-search me-2"></i>Search Jobs
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Job Results -->
+    <div class="col-lg-9">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Job Results</h5>
+                <div>
+                    <select class="form-select form-select-sm" style="width: auto;">
+                        <option>Sort by: Relevance</option>
+                        <option>Date Posted</option>
+                        <option>Salary</option>
+                        <option>Location</option>
+                    </select>
+                </div>
+            </div>
+            <div class="card-body">
+                <div id="jobResults">
+                    <!-- Sample Job Cards -->
+                    <div class="job-card card mb-3">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h5 class="job-title">Senior Python Developer</h5>
+                                    <p class="job-company mb-1">TechCorp Inc.</p>
+                                    <p class="job-location mb-2">
+                                        <i class="fas fa-map-marker-alt me-1"></i>
+                                        San Francisco, CA (Remote Available)
+                                    </p>
+                                    <div class="mb-2">
+                                        <span class="badge bg-primary me-1">Full Time</span>
+                                        <span class="badge bg-success me-1">$120k - $150k</span>
+                                        <span class="badge bg-info">Python</span>
+                                    </div>
+                                    <p class="text-muted">We're looking for an experienced Python developer to join our growing team...</p>
+                                </div>
+                                <div class="text-end">
+                                    <small class="text-muted">2 days ago</small>
+                                    <div class="mt-2">
+                                        <button class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-heart me-1"></i>Save
+                                        </button>
+                                        <button class="btn btn-primary btn-sm">
+                                            Apply Now
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="job-card card mb-3">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h5 class="job-title">Frontend React Developer</h5>
+                                    <p class="job-company mb-1">StartupXYZ</p>
+                                    <p class="job-location mb-2">
+                                        <i class="fas fa-map-marker-alt me-1"></i>
+                                        New York, NY
+                                    </p>
+                                    <div class="mb-2">
+                                        <span class="badge bg-primary me-1">Full Time</span>
+                                        <span class="badge bg-success me-1">$90k - $120k</span>
+                                        <span class="badge bg-info">React</span>
+                                    </div>
+                                    <p class="text-muted">Join our dynamic team building the next generation of web applications...</p>
+                                </div>
+                                <div class="text-end">
+                                    <small class="text-muted">1 week ago</small>
+                                    <div class="mt-2">
+                                        <button class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-heart me-1"></i>Save
+                                        </button>
+                                        <button class="btn btn-primary btn-sm">
+                                            Apply Now
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="job-card card mb-3">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h5 class="job-title">Data Scientist</h5>
+                                    <p class="job-company mb-1">DataTech Solutions</p>
+                                    <p class="job-location mb-2">
+                                        <i class="fas fa-map-marker-alt me-1"></i>
+                                        Austin, TX
+                                    </p>
+                                    <div class="mb-2">
+                                        <span class="badge bg-primary me-1">Full Time</span>
+                                        <span class="badge bg-success me-1">$100k - $130k</span>
+                                        <span class="badge bg-info">Python</span>
+                                    </div>
+                                    <p class="text-muted">Help us build machine learning models to solve real-world problems...</p>
+                                </div>
+                                <div class="text-end">
+                                    <small class="text-muted">3 days ago</small>
+                                    <div class="mt-2">
+                                        <button class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-heart me-1"></i>Save
+                                        </button>
+                                        <button class="btn btn-primary btn-sm">
+                                            Apply Now
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <nav aria-label="Job search pagination">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1">Previous</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

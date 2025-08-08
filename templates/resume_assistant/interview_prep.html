@@ -1,0 +1,193 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">Interview Preparation</h1>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Question Categories -->
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Question Categories</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    {% for category in categories %}
+                    <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        {{ category }}
+                        <span class="badge bg-primary rounded-pill">15</span>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Tips -->
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6 class="mb-0">Interview Tips</h6>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Research the company thoroughly
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Practice your responses
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Prepare questions to ask
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        Dress appropriately
+                    </li>
+                    <li>
+                        <i class="fas fa-check text-success me-2"></i>
+                        Arrive early
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interview Questions -->
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Common Interview Questions</h5>
+            </div>
+            <div class="card-body">
+                <!-- General Questions -->
+                <div class="interview-question">
+                    <h6 class="question-text">Tell me about yourself.</h6>
+                    <p class="answer-text">This is your elevator pitch. Focus on your professional background, key achievements, and what makes you unique. Keep it concise (1-2 minutes).</p>
+                    <div class="mt-2">
+                        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#answer1">
+                            <i class="fas fa-eye me-1"></i>View Sample Answer
+                        </button>
+                        <button class="btn btn-sm btn-outline-success">
+                            <i class="fas fa-bookmark me-1"></i>Save
+                        </button>
+                    </div>
+                    <div class="collapse mt-2" id="answer1">
+                        <div class="card card-body bg-light">
+                            <strong>Sample Answer:</strong><br>
+                            "I'm a passionate software developer with 5 years of experience building web applications. I specialize in Python and React, and I love solving complex problems. In my current role, I led a team that increased application performance by 40%..."
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interview-question">
+                    <h6 class="question-text">Why do you want to work for this company?</h6>
+                    <p class="answer-text">Show that you've done your research. Mention specific aspects of the company that align with your values and career goals.</p>
+                    <div class="mt-2">
+                        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#answer2">
+                            <i class="fas fa-eye me-1"></i>View Sample Answer
+                        </button>
+                        <button class="btn btn-sm btn-outline-success">
+                            <i class="fas fa-bookmark me-1"></i>Save
+                        </button>
+                    </div>
+                    <div class="collapse mt-2" id="answer2">
+                        <div class="card card-body bg-light">
+                            <strong>Sample Answer:</strong><br>
+                            "I'm impressed by your company's commitment to innovation and your recent work on AI-powered solutions. Your mission to make technology more accessible aligns perfectly with my passion for creating user-friendly applications..."
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interview-question">
+                    <h6 class="question-text">What are your greatest strengths and weaknesses?</h6>
+                    <p class="answer-text">For strengths, focus on skills relevant to the job. For weaknesses, mention something you're actively working to improve.</p>
+                    <div class="mt-2">
+                        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#answer3">
+                            <i class="fas fa-eye me-1"></i>View Sample Answer
+                        </button>
+                        <button class="btn btn-sm btn-outline-success">
+                            <i class="fas fa-bookmark me-1"></i>Save
+                        </button>
+                    </div>
+                    <div class="collapse mt-2" id="answer3">
+                        <div class="card card-body bg-light">
+                            <strong>Sample Answer:</strong><br>
+                            "My greatest strength is my problem-solving ability. I enjoy tackling complex challenges and finding innovative solutions. As for weaknesses, I sometimes spend too much time perfecting details. I'm working on balancing quality with efficiency..."
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technical Questions -->
+                <div class="interview-question">
+                    <h6 class="question-text">Explain the difference between REST and GraphQL APIs.</h6>
+                    <p class="answer-text">This is a technical question testing your knowledge of modern web development concepts.</p>
+                    <div class="mt-2">
+                        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#answer4">
+                            <i class="fas fa-eye me-1"></i>View Sample Answer
+                        </button>
+                        <button class="btn btn-sm btn-outline-success">
+                            <i class="fas fa-bookmark me-1"></i>Save
+                        </button>
+                    </div>
+                    <div class="collapse mt-2" id="answer4">
+                        <div class="card card-body bg-light">
+                            <strong>Sample Answer:</strong><br>
+                            "REST APIs use predefined endpoints that return fixed data structures. GraphQL allows clients to request exactly the data they need through a single endpoint. REST is simpler but can lead to over-fetching or under-fetching data..."
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Behavioral Questions -->
+                <div class="interview-question">
+                    <h6 class="question-text">Describe a time when you had to work with a difficult team member.</h6>
+                    <p class="answer-text">Use the STAR method: Situation, Task, Action, Result. Focus on how you handled the conflict professionally.</p>
+                    <div class="mt-2">
+                        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#answer5">
+                            <i class="fas fa-eye me-1"></i>View Sample Answer
+                        </button>
+                        <button class="btn btn-sm btn-outline-success">
+                            <i class="fas fa-bookmark me-1"></i>Save
+                        </button>
+                    </div>
+                    <div class="collapse mt-2" id="answer5">
+                        <div class="card card-body bg-light">
+                            <strong>Sample Answer:</strong><br>
+                            "In my previous role, I worked with a colleague who was resistant to new processes. I scheduled a one-on-one meeting to understand their concerns, found common ground, and proposed a compromise that worked for both of us..."
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mock Interview -->
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5 class="mb-0">Practice Mock Interview</h5>
+            </div>
+            <div class="card-body">
+                <p>Ready to practice? Start a mock interview session to test your skills.</p>
+                <div class="row">
+                    <div class="col-md-6 mb-2">
+                        <button class="btn btn-primary w-100">
+                            <i class="fas fa-play me-2"></i>Start Mock Interview
+                        </button>
+                    </div>
+                    <div class="col-md-6 mb-2">
+                        <button class="btn btn-outline-primary w-100">
+                            <i class="fas fa-video me-2"></i>Video Practice
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="fade-in">Your AI-Powered Career Companion</h1>
+                <p class="lead slide-in-left">Create professional resumes, discover job opportunities, and ace your interviews with our intelligent job assistant platform.</p>
+                <div class="mt-4">
+                    <a href="{% url 'resume_assistant:resume_builder' %}" class="btn btn-light btn-lg me-3 shadow-custom">
+                        <i class="fas fa-file-alt me-2"></i>Build Resume
+                    </a>
+                    <a href="{% url 'resume_assistant:job_search' %}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-search me-2"></i>Find Jobs
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="slide-in-right">
+                    <div class="glass-effect rounded-custom p-4 d-inline-block">
+                        <i class="fas fa-briefcase" style="font-size: 8rem; opacity: 0.9; color: white;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="text-gradient">Why Choose Smart Job Assistant?</h2>
+                <p class="lead text-muted">Everything you need to advance your career in one place</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            {% for feature in features %}
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="{{ feature.icon }}"></i>
+                    </div>
+                    <h4 class="mb-3">{{ feature.title }}</h4>
+                    <p class="text-muted mb-0">{{ feature.description }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="py-5" style="background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="text-gradient">How It Works</h2>
+                <p class="lead text-muted">Get started in three simple steps</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-4 text-center mb-4">
+                <div class="card h-100 border-0 shadow-custom">
+                    <div class="card-body">
+                        <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px; background: var(--gradient-primary);">
+                            <span class="h3 mb-0 text-white">1</span>
+                        </div>
+                        <h5 class="mb-3">Create Your Resume</h5>
+                        <p class="text-muted mb-0">Build a professional resume using our intuitive builder or upload your existing one for AI-powered optimization.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 text-center mb-4">
+                <div class="card h-100 border-0 shadow-custom">
+                    <div class="card-body">
+                        <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px; background: var(--gradient-secondary);">
+                            <span class="h3 mb-0 text-white">2</span>
+                        </div>
+                        <h5 class="mb-3">Discover Opportunities</h5>
+                        <p class="text-muted mb-0">Get personalized job recommendations based on your skills, experience, and career goals.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 text-center mb-4">
+                <div class="card h-100 border-0 shadow-custom">
+                    <div class="card-body">
+                        <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px; background: var(--gradient-success);">
+                            <span class="h3 mb-0 text-white">3</span>
+                        </div>
+                        <h5 class="mb-3">Ace Your Interviews</h5>
+                        <p class="text-muted mb-0">Prepare for interviews with industry-specific questions, tips, and mock interview scenarios.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="text-gradient mb-4">Ready to Transform Your Career?</h2>
+                <p class="lead text-muted mb-4">Join thousands of professionals who have already advanced their careers with Smart Job Assistant.</p>
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <a href="{% url 'resume_assistant:register' %}" class="btn btn-primary btn-lg shadow-custom">
+                        <i class="fas fa-user-plus me-2"></i>Get Started Free
+                    </a>
+                    <a href="{% url 'resume_assistant:login' %}" class="btn btn-outline-primary btn-lg">
+                        <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="py-5" style="background: var(--gradient-primary);">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 mb-4">
+                <div class="stat-card glass-effect rounded-custom">
+                    <h3 class="stat-number text-white">10K+</h3>
+                    <p class="mb-0 text-white-50">Resumes Created</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-card glass-effect rounded-custom">
+                    <h3 class="stat-number text-white">5K+</h3>
+                    <p class="mb-0 text-white-50">Jobs Found</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-card glass-effect rounded-custom">
+                    <h3 class="stat-number text-white">2K+</h3>
+                    <p class="mb-0 text-white-50">Interviews Prepared</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-card glass-effect rounded-custom">
+                    <h3 class="stat-number text-white">95%</h3>
+                    <p class="mb-0 text-white-50">Success Rate</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

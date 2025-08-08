@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">Dashboard</h1>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="fas fa-file-alt text-primary mb-2" style="font-size: 2rem;"></i>
+                <h3 class="stat-number">{{ stats.resumes_created }}</h3>
+                <p class="text-muted mb-0">Resumes Created</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="fas fa-briefcase text-success mb-2" style="font-size: 2rem;"></i>
+                <h3 class="stat-number">{{ stats.jobs_applied }}</h3>
+                <p class="text-muted mb-0">Jobs Applied</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="fas fa-comments text-info mb-2" style="font-size: 2rem;"></i>
+                <h3 class="stat-number">{{ stats.interviews_prepared }}</h3>
+                <p class="text-muted mb-0">Interviews Prepared</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="fas fa-user-check text-warning mb-2" style="font-size: 2rem;"></i>
+                <h3 class="stat-number">{{ stats.profile_completion }}%</h3>
+                <p class="text-muted mb-0">Profile Complete</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'resume_assistant:resume_builder' %}" class="btn btn-primary w-100">
+                            <i class="fas fa-file-alt me-2"></i>Create Resume
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'resume_assistant:job_search' %}" class="btn btn-success w-100">
+                            <i class="fas fa-search me-2"></i>Search Jobs
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'resume_assistant:interview_prep' %}" class="btn btn-info w-100">
+                            <i class="fas fa-comments me-2"></i>Interview Prep
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'resume_assistant:profile' %}" class="btn btn-warning w-100">
+                            <i class="fas fa-user-edit me-2"></i>Edit Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="row">
+    <div class="col-md-8 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Recent Activity</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <i class="fas fa-file-alt text-primary me-2"></i>
+                            <span>Resume "Software Engineer" updated</span>
+                        </div>
+                        <small class="text-muted">2 hours ago</small>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <i class="fas fa-search text-success me-2"></i>
+                            <span>Applied to Senior Developer position at TechCorp</span>
+                        </div>
+                        <small class="text-muted">1 day ago</small>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <i class="fas fa-comments text-info me-2"></i>
+                            <span>Completed interview preparation for Python Developer</span>
+                        </div>
+                        <small class="text-muted">3 days ago</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Profile Completion</h5>
+            </div>
+            <div class="card-body">
+                <div class="progress mb-3" style="height: 25px;">
+                    <div class="progress-bar" role="progressbar" style="width: {{ stats.profile_completion }}%" 
+                         aria-valuenow="{{ stats.profile_completion }}" aria-valuemin="0" aria-valuemax="100">
+                        {{ stats.profile_completion }}%
+                    </div>
+                </div>
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        <span>Basic Information</span>
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        <span>Contact Details</span>
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-times text-danger me-2"></i>
+                        <span>Skills & Experience</span>
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-times text-danger me-2"></i>
+                        <span>Education History</span>
+                    </li>
+                </ul>
+                <a href="{% url 'resume_assistant:profile' %}" class="btn btn-primary btn-sm">
+                    Complete Profile
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
